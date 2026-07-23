@@ -1,0 +1,53 @@
+@prefix ex: <https://Shoma49.github.io/workout-lod/workout.ttl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:Equipment a rdfs:Class ;
+    rdfs:label "使用器具"@ja .
+
+ex:Exercise a rdfs:Class ;
+    rdfs:label "トレーニング種目"@ja .
+
+ex:MuscleGroup a rdfs:Class ;
+    rdfs:label "対象部位"@ja .
+
+ex:BenchPress a ex:Exercise ;
+    rdfs:label "ベンチプレス"@ja ;
+    ex:targetsMuscle ex:PectoralisMajor ;
+    ex:usesEquipment ex:Barbell .
+
+ex:PullUp a ex:Exercise ;
+    rdfs:label "懸垂"@ja ;
+    ex:targetsMuscle ex:LatissimusDorsi ;
+    ex:usesEquipment ex:Bodyweight .
+
+ex:Squat a ex:Exercise ;
+    rdfs:label "スクワット"@ja ;
+    ex:targetsMuscle ex:Quadriceps ;
+    ex:usesEquipment ex:Barbell .
+
+ex:targetsMuscle a rdf:Property ;
+    rdfs:label "対象部位"@ja ;
+    rdfs:domain ex:Exercise ;
+    rdfs:range ex:MuscleGroup .
+
+ex:usesEquipment a rdf:Property ;
+    rdfs:label "使用器具"@ja ;
+    rdfs:domain ex:Exercise ;
+    rdfs:range ex:Equipment .
+
+ex:Bodyweight a ex:Equipment ;
+    rdfs:label "自重"@ja .
+
+ex:LatissimusDorsi a ex:MuscleGroup ;
+    rdfs:label "広背筋"@ja .
+
+ex:PectoralisMajor a ex:MuscleGroup ;
+    rdfs:label "大胸筋"@ja .
+
+ex:Quadriceps a ex:MuscleGroup ;
+    rdfs:label "大腿四頭筋"@ja .
+
+ex:Barbell a ex:Equipment ;
+    rdfs:label "バーベル"@ja .
+
